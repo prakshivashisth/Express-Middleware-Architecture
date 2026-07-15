@@ -8,8 +8,15 @@
  *   - calls next() so the request continues down the pipeline
  */
 
-const { randomUUID } = require('crypto');
+const { randomUUID } = require("crypto");
 
 module.exports = function requestId(req, res, next) {
-  // TODO: implement the four steps described above.
+  // Generate a unique ID
+  req.id = randomUUID();
+
+  // Send the same ID back in the response header
+  res.setHeader("X-Request-Id", req.id);
+
+  // Continue to the next middleware
+  next();
 };
